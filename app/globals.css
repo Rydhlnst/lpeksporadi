@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+:root {
+  --background: 36 34% 96%;
+  --foreground: 224 18% 14%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 224 18% 14%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 224 18% 14%;
+
+  --primary: 218 28% 20%;
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 28 24% 68%;
+  --secondary-foreground: 224 18% 14%;
+
+  --muted: 36 22% 88%;
+  --muted-foreground: 28 14% 38%;
+
+  --accent: 40 62% 57%;
+  --accent-foreground: 224 24% 12%;
+
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+
+  --border: 0 0% 0% / 0;
+  --input: 0 0% 0% / 0;
+  --ring: 40 62% 57%;
+  --sidebar-border: transparent;
+
+  --radius: 1rem;
+}
+
+.dark {
+  --background: 226 18% 9%;
+  --foreground: 210 40% 98%;
+
+  --card: 226 18% 12%;
+  --card-foreground: 210 40% 98%;
+
+  --popover: 226 18% 12%;
+  --popover-foreground: 210 40% 98%;
+
+  --primary: 218 24% 24%;
+  --primary-foreground: 210 40% 98%;
+
+  --secondary: 30 24% 34%;
+  --secondary-foreground: 210 40% 98%;
+
+  --muted: 225 16% 18%;
+  --muted-foreground: 36 14% 74%;
+
+  --accent: 40 56% 56%;
+  --accent-foreground: 224 24% 12%;
+
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 210 40% 98%;
+
+  --border: 0 0% 0% / 0;
+  --input: 0 0% 0% / 0;
+  --ring: 40 56% 56%;
+  --sidebar-border: transparent;
+}
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 3px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans: var(--font-plus-jakarta);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: var(--font-plus-jakarta), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+html,
+body {
+  max-width: 100%;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+@layer base {
+  [class*="border"] {
+    border-width: 0 !important;
+  }
+
+  [class*="border"]::before,
+  [class*="border"]::after {
+    border-width: 0 !important;
+  }
+}
+
+@layer components {
+  .lp-hero-title {
+    @apply text-5xl font-bold leading-[1.04] tracking-tight md:text-7xl;
+  }
+
+  .lp-section-title {
+    @apply text-4xl font-bold tracking-tight md:text-5xl;
+  }
+
+  .lp-subheading {
+    @apply text-2xl font-semibold tracking-tight md:text-3xl;
+  }
+
+  .lp-body-lg {
+    @apply text-lg leading-relaxed md:text-2xl md:leading-relaxed;
+  }
+
+  .lp-body {
+    @apply text-base leading-relaxed md:text-lg md:leading-relaxed;
+  }
+
+  .lp-accent-bar {
+    @apply h-1 rounded-full bg-accent;
+  }
+
+  .lp-surface-light {
+    @apply bg-background text-foreground;
+  }
+
+  .lp-surface-soft {
+    @apply bg-muted/35 text-foreground;
+  }
+
+  .lp-surface-dark {
+    @apply bg-primary text-primary-foreground;
+  }
+
+  .lp-card-light {
+    @apply rounded-3xl bg-card shadow-[0_22px_55px_-32px_hsl(var(--foreground)/0.5)];
+  }
+
+  .lp-card-glass {
+    @apply rounded-3xl bg-primary-foreground/12 text-primary-foreground shadow-2xl backdrop-blur-xl;
+  }
+
+  .lp-btn-freight-primary {
+    @apply rounded-full bg-accent text-accent-foreground shadow-lg shadow-accent/25 transition-colors hover:bg-accent/90;
+  }
+
+  .lp-btn-freight-secondary {
+    @apply rounded-full bg-primary/55 text-primary-foreground shadow-lg shadow-primary/40 backdrop-blur-xl transition-colors hover:bg-primary/70;
+  }
+}
