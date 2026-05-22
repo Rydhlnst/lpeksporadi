@@ -4,24 +4,24 @@ import { SectionHeading } from "@/components/shared/section-heading";
 
 const benefits = [
   {
-    title: "Export-grade product quality",
+    title: "Consistent product quality",
     description:
-      "Every product is sourced with strict quality standards to meet international buyer expectations.",
+      "Products are selected and prepared with checks that support international buyer requirements.",
   },
   {
-    title: "Secure and efficient shipment handling",
+    title: "Clear export coordination",
     description:
-      "Reliable export logistics with clear documentation and secure shipment processes.",
+      "We support shipment readiness with clear communication and organized export documentation.",
   },
   {
-    title: "Responsive and professional support",
+    title: "Transparent communication",
     description:
-      "Our team responds quickly to product questions, planning, and export coordination needs.",
+      "Buyers receive timely responses on product details, availability, and export requirements.",
   },
   {
-    title: "Strong partnerships with local producers",
+    title: "Reliable sourcing network",
     description:
-      "We collaborate directly with trusted Indonesian producers to maintain consistency and supply reliability.",
+      "We work with trusted Indonesian producers to maintain stable quality and supply continuity.",
   },
 ];
 
@@ -41,8 +41,8 @@ export function BenefitsSection() {
       <Container>
         <SectionHeading
           eyebrow="Why Choose Us"
-          title="Why Global Buyers Work With PT  Exporindo Agro Lestari"
-          description="Our export operations are built on quality, reliability, and long-term partnerships."
+          title="Why Choose Our Products?"
+          description="Our products are prepared for export readiness with reliable sourcing, proper handling, and clear communication for long-term partnerships."
         />
         <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
           {benefits.map((benefit) => (

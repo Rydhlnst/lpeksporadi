@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Container } from "@/components/layout/container";
 import { navigationItems } from "@/constants/navigation";
+import { siteConfig } from "@/constants/site";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -42,7 +43,7 @@ export function Navbar() {
               isOverlay ? "text-primary-foreground" : "text-primary-foreground"
             }`}
           >
-            <span>PT Exporindo Agro Lestari</span>
+            <span>{siteConfig.name}</span>
           </Link>
 
           <div className="flex flex-wrap items-center gap-3 md:gap-8">

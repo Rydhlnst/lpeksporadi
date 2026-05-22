@@ -2,19 +2,19 @@ import { Container } from "@/components/layout/container";
 
 const services = [
   {
-    title: "Quality Products",
+    title: "Quality Control",
     description:
-      "We provide high-quality products selected with strict standards to ensure customer satisfaction.",
+      "Each product is selected, prepared, and checked to meet export quality expectations.",
   },
   {
-    title: "Safe Shipment",
+    title: "Professional Handling",
     description:
-      "Your goods are shipped safely and securely, ensuring they arrive in perfect condition.",
+      "We coordinate documentation, packaging, and shipment flow to support smooth international delivery.",
   },
   {
-    title: "Comfortable Service",
+    title: "Responsive Communication",
     description:
-      "We offer friendly and comfortable service, with quick support for all your needs.",
+      "Buyers receive clear updates on availability, requirements, and export process timelines.",
   },
 ];
 
@@ -28,8 +28,8 @@ export function ServicesSection() {
           <h2 className="lp-section-title text-foreground">Our Services</h2>
           <div className="lp-accent-bar mx-auto mt-6 w-72" />
           <p className="mt-10 lp-body-lg text-muted-foreground">
-            Provides complete export solutions for Indonesian producers, helping local businesses
-            reach global markets with trusted and efficient services
+            We provide export support built for long-term trade partnerships and reliable
+            cross-border supply.
           </p>
         </div>
 

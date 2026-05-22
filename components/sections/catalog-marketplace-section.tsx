@@ -1,10 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { Container } from "@/components/layout/container";
 import { catalogItems } from "@/constants/catalog";
-import { getWhatsappHref } from "@/constants/site";
 import { cn } from "@/lib/utils";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -14,12 +14,8 @@ type SortOption = "default" | "name-asc" | "name-desc";
 const allCategories = Array.from(new Set(catalogItems.map((item) => item.category)));
 const topRatedItems = catalogItems.slice(0, 5);
 
-function detailMessage(productName: string) {
-  return `Hello, I want to ask product details for ${productName}.`;
-}
-
-function orderMessage(productName: string) {
-  return `Hello, I want to place an order for ${productName}. Please share MOQ, price, and shipping details.`;
+function detailHref(slug: string) {
+  return `/catalog/${slug}`;
 }
 
 export function CatalogMarketplaceSection() {
@@ -77,24 +73,19 @@ export function CatalogMarketplaceSection() {
           <aside className="space-y-6">
             <Card className="lp-card-light py-0 shadow-[0_20px_44px_-28px_hsl(var(--foreground)/0.55)]">
               <CardHeader className="px-7 pt-7">
-                <CardTitle className="lp-subheading text-foreground">Top rated products</CardTitle>
+                <CardTitle className="lp-subheading text-foreground">Popular products</CardTitle>
                 <div className="mt-4 h-1.5 w-36 bg-accent/85" />
               </CardHeader>
               <CardContent className="px-7 pb-7">
                 <ul className="space-y-5">
                   {topRatedItems.map((item) => (
                     <li key={item.id}>
-                      <a
-                        href={getWhatsappHref(detailMessage(item.name))}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group flex items-center gap-4"
-                      >
-                        <Skeleton className="h-12 w-12 rounded-xl bg-muted/70" />
+                      <Link href={detailHref(item.slug)} className="group flex items-center gap-4">
+                        <Skeleton className="h-12 w-12 rounded-xl" />
                         <span className="text-base font-semibold tracking-tight text-foreground transition-colors group-hover:text-accent md:text-lg">
                           {item.name}
                         </span>
-                      </a>
+                      </Link>
                     </li>
                   ))}
                 </ul>
@@ -107,7 +98,7 @@ export function CatalogMarketplaceSection() {
               </CardHeader>
               <CardContent className="space-y-8 px-7 pb-7">
                 <div>
-                  <h4 className="text-2xl font-semibold tracking-tight text-foreground">Category</h4>
+                  <h4 className="text-2xl font-semibold tracking-tight text-foreground">Product category</h4>
                   <div className="mt-5 space-y-3">
                     {visibleCategories.map((category) => {
                       const isSelected = selectedCategories.includes(category);
@@ -137,13 +128,13 @@ export function CatalogMarketplaceSection() {
                       onClick={() => setShowAllCategories((value) => !value)}
                       className="mt-5 inline-flex h-10 items-center justify-center rounded-md bg-accent px-5 text-sm font-semibold text-accent-foreground shadow-lg shadow-accent/35"
                     >
-                      {showAllCategories ? "Show less" : "Show more..."}
+                      {showAllCategories ? "Show less" : "Show more"}
                     </button>
                   ) : null}
                 </div>
 
                 <div>
-                  <h4 className="text-2xl font-semibold tracking-tight text-foreground">Status</h4>
+                  <h4 className="text-2xl font-semibold tracking-tight text-foreground">Availability</h4>
                   <button
                     type="button"
                     onClick={() => setInStockOnly((value) => !value)}
@@ -156,7 +147,7 @@ export function CatalogMarketplaceSection() {
                       )}
                       aria-hidden
                     />
-                    <span className="text-base text-muted-foreground md:text-lg">In stock</span>
+                    <span className="text-base text-muted-foreground md:text-lg">Available now</span>
                   </button>
                 </div>
               </CardContent>
@@ -166,7 +157,7 @@ export function CatalogMarketplaceSection() {
           <div className="space-y-8">
             <Card className="lp-card-light py-0 shadow-[0_20px_44px_-28px_hsl(var(--foreground)/0.55)]">
               <CardHeader className="px-7 pt-7">
-                <CardTitle className="text-lg font-semibold text-foreground">Search</CardTitle>
+                <CardTitle className="text-lg font-semibold text-foreground">Search catalog</CardTitle>
               </CardHeader>
               <CardContent className="px-7 pb-7">
                 <div className="flex gap-3">
@@ -176,13 +167,13 @@ export function CatalogMarketplaceSection() {
                     type="text"
                     value={query}
                     onChange={(event) => setQuery(event.target.value)}
-                    placeholder="Search products..."
+                    placeholder="Search by product name..."
                     className="h-12 flex-1 rounded-lg bg-background px-5 text-base text-foreground shadow-[inset_0_0_0_1px_hsl(var(--foreground)/0.08)] outline-none focus:shadow-[inset_0_0_0_2px_hsl(var(--accent)/0.7)]"
                   />
                   <button
                     type="button"
                     className="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-lg shadow-primary/35"
-                    aria-label="Search products"
+                    aria-label="Search catalog"
                   >
                     <Search className="h-5 w-5" />
                   </button>
@@ -193,17 +184,17 @@ export function CatalogMarketplaceSection() {
             <div className="space-y-6">
               <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
                 <p className="text-base text-muted-foreground md:text-lg">
-                  Showing {filteredItems.length} of {catalogItems.length} results
+                  Showing {filteredItems.length} of {catalogItems.length} products
                 </p>
                 <select
                   value={sortBy}
                   onChange={(event) => setSortBy(event.target.value as SortOption)}
                   className="h-11 min-w-[220px] rounded-lg bg-background px-4 text-base text-foreground shadow-[inset_0_0_0_1px_hsl(var(--foreground)/0.08)] outline-none"
-                  aria-label="Sort products"
+                  aria-label="Sort catalog"
                 >
-                  <option value="default">Default sorting</option>
-                  <option value="name-asc">Name A - Z</option>
-                  <option value="name-desc">Name Z - A</option>
+                  <option value="default">Default order</option>
+                  <option value="name-asc">Name A-Z</option>
+                  <option value="name-desc">Name Z-A</option>
                 </select>
               </div>
 
@@ -214,50 +205,33 @@ export function CatalogMarketplaceSection() {
                     className="lp-card-light py-0 shadow-[0_20px_44px_-28px_hsl(var(--foreground)/0.6)]"
                   >
                     <CardHeader className="px-5 pt-5 pb-0">
-                      <a
-                        href={getWhatsappHref(detailMessage(item.name))}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="block"
-                      >
-                        <Skeleton className="h-44 w-full rounded-lg bg-muted/70" />
-                      </a>
+                      <Link href={detailHref(item.slug)} className="block">
+                        <Skeleton className="h-44 w-full rounded-lg" />
+                      </Link>
                     </CardHeader>
 
                     <CardContent className="px-5 pt-5 pb-0">
                       <p className="text-sm font-semibold uppercase tracking-[0.16em] text-muted-foreground">
                         {item.category}
                       </p>
-                      <a
-                        href={getWhatsappHref(detailMessage(item.name))}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                      <Link
+                        href={detailHref(item.slug)}
                         className="mt-2 block text-xl font-semibold leading-tight tracking-tight text-foreground transition-colors hover:text-accent md:text-2xl"
                       >
                         {item.name}
-                      </a>
+                      </Link>
                       <p className="mt-3 text-base leading-relaxed text-muted-foreground">
                         {item.description}
                       </p>
                     </CardContent>
 
                     <CardFooter className="mt-6 flex flex-wrap justify-start gap-3 bg-transparent px-5 pb-5 pt-0">
-                      <a
-                        href={getWhatsappHref(detailMessage(item.name))}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                      <Link
+                        href={detailHref(item.slug)}
                         className="inline-flex h-12 items-center justify-center rounded-md bg-background px-6 text-sm font-semibold text-foreground shadow-md shadow-foreground/10"
                       >
-                        Ask Details
-                      </a>
-                      <a
-                        href={getWhatsappHref(orderMessage(item.name))}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="lp-btn-freight-primary inline-flex h-12 items-center justify-center px-6 text-sm font-semibold"
-                      >
-                        Order via WhatsApp
-                      </a>
+                        Details
+                      </Link>
                     </CardFooter>
                   </Card>
                 ))}

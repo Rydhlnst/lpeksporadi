@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export type ProductCardProps = {
+  slug?: string;
   name: string;
   description: string;
   price?: string;
@@ -11,12 +12,14 @@ export type ProductCardProps = {
 };
 
 export function ProductCard({
+  slug,
   name,
   description,
   price,
   category,
-  whatsappHref,
 }: ProductCardProps) {
+  const detailHref = slug ? `/catalog/${slug}` : "/catalog";
+
   return (
     <article className="lp-card-light flex h-full flex-col overflow-hidden transition-transform duration-300 hover:-translate-y-1">
       <Skeleton className="h-52 w-full rounded-none" />
@@ -32,21 +35,11 @@ export function ProductCard({
 
         <div className="mt-6 flex gap-3">
           <Link
-            href="/catalog"
+            href={detailHref}
             className="inline-flex h-10 items-center justify-center rounded-md bg-background px-5 text-sm font-medium text-foreground shadow-sm transition-colors hover:bg-muted/60"
           >
-            View Catalog
+            Details
           </Link>
-          {whatsappHref ? (
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="lp-btn-freight-primary inline-flex h-10 items-center justify-center px-5 text-sm font-medium"
-            >
-              Ask Product
-            </a>
-          ) : null}
         </div>
       </div>
     </article>

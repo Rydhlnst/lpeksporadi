@@ -14,20 +14,20 @@ export function AboutSection() {
             <div className="lp-accent-bar mt-6 w-48" />
 
             <p className="mt-12 max-w-4xl lp-body-lg text-foreground">
-              PT  Exporindo Agro Lestari is an Indonesian export company dedicated to bringing the
-              nation&apos;s best agricultural, FMCG, and seafood products to global markets.
+              PT Exporindo Agro Lestari is focused on connecting selected Indonesian products with
+              global buyers who need dependable export support.
             </p>
             <p className="mt-5 max-w-4xl lp-body text-muted-foreground">
-              We work hand in hand with local farmers and producers to deliver authentic,
-              high-quality goods that reflect Indonesia&apos;s rich culture and natural abundance.
-              Every shipment is built to connect local creators with international buyers through
-              professionalism, consistency, and trust.
+              We supply products such as coconut charcoal, fried shallots, banana leaves, betel
+              leaves, vegetables, fruits, tuna, shrimp, turmeric, dried chili, and cocopeat. Our
+              mission is to become a reliable bridge between local producers and international
+              markets through consistency, clear communication, and professional handling.
             </p>
           </div>
 
           <div className="grid gap-6">
-            <Skeleton className="h-[230px] w-full rounded-xl bg-muted md:h-[280px]" />
-            <Skeleton className="h-[230px] w-full rounded-xl bg-muted md:h-[280px]" />
+            <Skeleton className="h-[230px] w-full rounded-xl md:h-[280px]" />
+            <Skeleton className="h-[230px] w-full rounded-xl md:h-[280px]" />
           </div>
         </div>
       </Container>

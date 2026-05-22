@@ -5,7 +5,7 @@ import { getWhatsappHref } from "@/constants/site";
 
 export function CatalogGridSection() {
   return (
-    <section className="relative isolate overflow-hidden lp-surface-light py-14 md:py-20">
+    <section id="product-list" className="relative isolate overflow-hidden lp-surface-light py-14 md:py-20">
       <div className="pointer-events-none absolute left-0 top-10 h-14 w-14 bg-secondary/16" />
       <div className="pointer-events-none absolute right-0 bottom-12 h-3 w-36 -rotate-6 bg-accent/60" />
       <Container>
@@ -13,6 +13,7 @@ export function CatalogGridSection() {
           {catalogItems.map((item) => (
             <ProductCard
               key={item.id}
+              slug={item.slug}
               name={item.name}
               description={item.description}
               price={item.price}

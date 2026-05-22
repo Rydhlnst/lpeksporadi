@@ -1,31 +1,40 @@
-import { FaEnvelope, FaFacebookF, FaInstagram, FaLinkedinIn, FaLocationDot, FaPhone } from "react-icons/fa6";
+import type { ComponentType } from "react";
+import { FaEnvelope, FaGlobe, FaLocationDot, FaPhone } from "react-icons/fa6";
 import { Container } from "@/components/layout/container";
-import { getWhatsappHref } from "@/constants/site";
+import { contactInfo } from "@/constants/contact";
+import { getWhatsappHref, siteConfig } from "@/constants/site";
 
-const leftContacts = [
-  { icon: FaFacebookF, label: "PTEksporIndonesiaAja" },
-  { icon: FaLinkedinIn, label: "pt-ekspor-indonesia-aja" },
-  { icon: FaInstagram, label: "eksporin.aja" },
-  { icon: FaEnvelope, label: "eksporinaja@gmail.com", href: "mailto:eksporinaja@gmail.com" },
+type ContactItem = {
+  icon: ComponentType<{ className?: string }>;
+  label: string;
+  href?: string;
+  external?: boolean;
+};
+
+const leftContacts: ContactItem[] = [
+  {
+    icon: FaGlobe,
+    label: contactInfo.websiteLabel,
+    href: contactInfo.website,
+    external: true,
+  },
+  { icon: FaEnvelope, label: contactInfo.email, href: `mailto:${contactInfo.email}` },
+  {
+    icon: FaPhone,
+    label: "+62 858-1518-7868 (Sales Marketing)",
+    href: getWhatsappHref(
+      "Hello, I want to discuss product availability and export requirements with PT Exporindo Agro Lestari."
+    ),
+    external: true,
+  },
+  { icon: FaPhone, label: contactInfo.businessHours },
 ];
 
-const rightContacts = [
-  { icon: FaLocationDot, label: "Pepedan, Tegal Regency, Central Java - Indonesia" },
-  {
-    icon: FaPhone,
-    label: "+62 899-6190-207 (Mrs. Ulya) - FMCG",
-    href: getWhatsappHref("Hello Mrs. Ulya, I need FMCG export consultation."),
-  },
-  {
-    icon: FaPhone,
-    label: "+62 838-5767-5080 (Mrs. Sherly) - Agriculture",
-    href: getWhatsappHref("Hello Mrs. Sherly, I need agriculture export consultation."),
-  },
-  {
-    icon: FaPhone,
-    label: "+62 851-9004-4750 (Mrs. Putri) - Seafood",
-    href: getWhatsappHref("Hello Mrs. Putri, I need seafood export consultation."),
-  },
+const rightContacts: ContactItem[] = [
+  { icon: FaLocationDot, label: siteConfig.addressLines[0] },
+  { icon: FaLocationDot, label: siteConfig.addressLines[1] },
+  { icon: FaLocationDot, label: siteConfig.addressLines[2] },
+  { icon: FaLocationDot, label: siteConfig.addressLines[3] },
 ];
 
 export function ContactSection() {
@@ -34,9 +43,10 @@ export function ContactSection() {
       <div className="pointer-events-none absolute left-0 top-16 h-20 w-3 bg-accent/85" />
       <div className="pointer-events-none absolute right-0 top-12 h-3 w-36 -rotate-8 bg-secondary/80" />
       <Container>
-        <h1 className="lp-section-title text-foreground">Let&apos;s Chat</h1>
+        <h1 className="lp-section-title text-foreground">Contact PT Exporindo Agro Lestari</h1>
         <p className="mt-6 max-w-4xl lp-body text-muted-foreground">
-          Get in touch with us to discuss your export needs and how we can support your business
+          Looking for reliable Indonesian agro products for your business? Contact our team to
+          discuss product availability, export requirements, and partnership opportunities.
         </p>
 
         <div className="mt-14 grid gap-12 lg:grid-cols-2">
@@ -50,6 +60,8 @@ export function ContactSection() {
                     {item.href ? (
                       <a
                         href={item.href}
+                        target={item.external ? "_blank" : undefined}
+                        rel={item.external ? "noopener noreferrer" : undefined}
                         className="text-xl font-semibold tracking-tight text-foreground transition-colors hover:text-accent md:text-2xl"
                       >
                         {item.label}

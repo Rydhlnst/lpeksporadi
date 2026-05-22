@@ -14,13 +14,14 @@ export function FeaturedCatalogSection() {
       <Container>
         <SectionHeading
           eyebrow="Featured Catalog"
-          title="Highlighted Services For Business Growth"
-          description="Explore selected services that clients often choose to improve visibility and lead quality."
+          title="Featured Export Products"
+          description="Explore selected products across agricultural, marine, spices, coconut-based, fresh and frozen, and natural plant-based categories."
         />
         <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {featuredItems.map((item) => (
             <ProductCard
               key={item.id}
+              slug={item.slug}
               name={item.name}
               description={item.description}
               price={item.price}

@@ -7,7 +7,7 @@ export function MissionSection() {
       <div className="pointer-events-none absolute bottom-12 right-[16%] h-3 w-36 -rotate-6 bg-accent/62" />
       <div className="grid lg:grid-cols-2">
         <div>
-          <Skeleton className="h-[320px] w-full rounded-none bg-muted md:h-[440px] lg:h-[640px]" />
+          <Skeleton className="h-[320px] w-full rounded-none md:h-[440px] lg:h-[640px]" />
         </div>
 
         <div className="flex items-center px-5 py-14 md:px-10 md:py-16 lg:px-16 lg:py-20">
@@ -16,11 +16,10 @@ export function MissionSection() {
             <div className="lp-accent-bar mt-6 w-44" />
 
             <p className="mt-10 lp-body-lg text-muted-foreground">
-              Our mission is to empower Indonesia&apos;s local producers to reach the world by
-              delivering high-quality Agricultural, FMCG, and Seafood products with integrity,
-              sustainability, and care. We strive to create a transparent supply chain that
-              uplifts communities, supports responsible farming and manufacturing, and ensures
-              every product we export represents the excellence and authenticity of Indonesia.
+              We help local Indonesian producers reach international markets by delivering export
+              products with disciplined quality control and responsible operations. Our team works
+              to maintain trust in every stage, from sourcing and preparation to packaging and
+              final delivery.
             </p>
           </div>
         </div>

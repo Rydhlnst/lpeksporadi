@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.eksporindonesiaaja.com"),
+  metadataBase: new URL(siteConfig.website),
   title: siteConfig.name,
   description: siteConfig.description,
 };
