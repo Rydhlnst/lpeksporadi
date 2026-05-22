@@ -18,7 +18,7 @@ export function ProductCard({
   whatsappHref,
 }: ProductCardProps) {
   return (
-    <article className="lp-card-light flex h-full flex-col overflow-hidden">
+    <article className="lp-card-light flex h-full flex-col overflow-hidden transition-transform duration-300 hover:-translate-y-1">
       <Skeleton className="h-52 w-full rounded-none" />
       <div className="flex flex-1 flex-col p-6">
         {category ? (
@@ -33,7 +33,7 @@ export function ProductCard({
         <div className="mt-6 flex gap-3">
           <Link
             href="/catalog"
-            className="inline-flex h-10 items-center justify-center rounded-full bg-background px-5 text-sm font-medium text-foreground shadow-sm transition-colors hover:bg-muted/60"
+            className="inline-flex h-10 items-center justify-center rounded-md bg-background px-5 text-sm font-medium text-foreground shadow-sm transition-colors hover:bg-muted/60"
           >
             View Catalog
           </Link>

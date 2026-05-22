@@ -14,7 +14,9 @@ export const metadata: Metadata = {
 export default function CatalogPage() {
   return (
     <>
-      <section className="lp-surface-light py-14 md:py-20">
+      <section className="relative isolate overflow-hidden lp-surface-light py-14 md:py-20">
+        <div className="pointer-events-none absolute left-0 top-14 h-16 w-3 bg-accent/82" />
+        <div className="pointer-events-none absolute right-0 top-10 h-3 w-40 -rotate-8 bg-secondary/82" />
         <Container>
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <SectionHeading

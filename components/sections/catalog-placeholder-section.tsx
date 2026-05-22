@@ -5,7 +5,9 @@ const placeholderCards = ["FMCG", "Agriculture", "Seafood"];
 
 export function CatalogPlaceholderSection() {
   return (
-    <section className="lp-surface-soft py-16 md:py-24 lg:py-28">
+    <section className="relative isolate overflow-hidden lp-surface-soft py-16 md:py-24 lg:py-28">
+      <div className="pointer-events-none absolute left-0 top-1/4 h-20 w-3 bg-secondary/80" />
+      <div className="pointer-events-none absolute right-0 top-10 h-3 w-40 -rotate-12 bg-accent/60" />
       <Container>
         <div className="mx-auto max-w-5xl text-center">
           <h2 className="lp-section-title text-foreground">Our Catalogs</h2>
@@ -19,10 +21,10 @@ export function CatalogPlaceholderSection() {
           {placeholderCards.map((item) => (
             <article key={item} className="lp-card-light px-8 py-10 md:px-10 md:py-12">
               <div className="mx-auto flex max-w-[260px] flex-col items-center">
-                <Skeleton className="h-24 w-24 rounded-3xl bg-muted md:h-28 md:w-28" />
-                <Skeleton className="mt-10 h-10 w-full rounded-xl bg-muted md:h-12" />
-                <Skeleton className="mt-4 h-10 w-[88%] rounded-xl bg-muted md:h-12" />
-                <Skeleton className="mt-6 h-7 w-[62%] rounded-xl bg-muted md:h-8" />
+                <Skeleton className="h-24 w-24 rounded-lg bg-muted md:h-28 md:w-28" />
+                <Skeleton className="mt-10 h-10 w-full rounded-lg bg-muted md:h-12" />
+                <Skeleton className="mt-4 h-10 w-[88%] rounded-lg bg-muted md:h-12" />
+                <Skeleton className="mt-6 h-7 w-[62%] rounded-lg bg-muted md:h-8" />
               </div>
             </article>
           ))}

@@ -30,8 +30,8 @@ export function Navbar() {
     <header
       className={`z-50 transition-all duration-300 ${isHomePage ? "fixed inset-x-0 top-0" : "sticky top-0"} ${
         isOverlay
-          ? "bg-transparent shadow-none backdrop-blur-0"
-          : "bg-primary/95 shadow-[0_12px_36px_-28px_hsl(var(--foreground)/0.95)] backdrop-blur-xl supports-[backdrop-filter]:bg-primary/88"
+          ? "bg-transparent shadow-none"
+          : "bg-primary/96 shadow-[0_10px_24px_-14px_hsl(var(--foreground)/0.95)]"
       }`}
     >
       <Container className="py-3 md:py-4">

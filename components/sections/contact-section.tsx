@@ -30,7 +30,9 @@ const rightContacts = [
 
 export function ContactSection() {
   return (
-    <section className="lp-surface-light py-16 md:py-24">
+    <section className="relative isolate overflow-hidden lp-surface-light py-16 md:py-24">
+      <div className="pointer-events-none absolute left-0 top-16 h-20 w-3 bg-accent/85" />
+      <div className="pointer-events-none absolute right-0 top-12 h-3 w-36 -rotate-8 bg-secondary/80" />
       <Container>
         <h1 className="lp-section-title text-foreground">Let&apos;s Chat</h1>
         <p className="mt-6 max-w-4xl lp-body text-muted-foreground">

@@ -8,7 +8,9 @@ export function FeaturedCatalogSection() {
   const featuredItems = catalogItems.slice(0, 3);
 
   return (
-    <section className="lp-surface-soft py-16 md:py-20">
+    <section className="relative isolate overflow-hidden lp-surface-soft py-16 md:py-20">
+      <div className="pointer-events-none absolute left-0 top-14 h-3 w-36 -rotate-9 bg-accent/62" />
+      <div className="pointer-events-none absolute bottom-10 right-0 h-14 w-14 bg-secondary/20" />
       <Container>
         <SectionHeading
           eyebrow="Featured Catalog"

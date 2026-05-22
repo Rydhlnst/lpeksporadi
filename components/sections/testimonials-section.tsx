@@ -20,7 +20,9 @@ const testimonials = [
 
 export function TestimonialsSection() {
   return (
-    <section className="lp-surface-light py-16 md:py-24 lg:py-28">
+    <section className="relative isolate overflow-hidden lp-surface-light py-16 md:py-24 lg:py-28">
+      <div className="pointer-events-none absolute left-0 top-10 h-16 w-16 bg-secondary/20" />
+      <div className="pointer-events-none absolute bottom-10 right-0 h-3 w-44 -rotate-7 bg-accent/62" />
       <Container>
         <div className="mx-auto max-w-5xl text-center">
           <h2 className="lp-section-title text-foreground">Testimonials</h2>
@@ -33,7 +35,10 @@ export function TestimonialsSection() {
 
         <div className="mt-14 grid gap-6 md:mt-16 md:grid-cols-2 lg:grid-cols-3">
           {testimonials.map((item) => (
-            <article key={item.country} className="lp-card-light p-7 text-center">
+            <article
+              key={item.country}
+              className="lp-card-light p-7 text-center transition-transform duration-300 hover:-translate-y-1"
+            >
               <p className="text-3xl leading-none text-accent">&ldquo;</p>
               <p className="mt-6 lp-body text-muted-foreground">
                 {item.quote}

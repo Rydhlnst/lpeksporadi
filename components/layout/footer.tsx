@@ -39,19 +39,19 @@ export function Footer() {
                 <p className="lp-subheading text-foreground">More Information</p>
                 <ul className="mt-7 space-y-5">
                   <li className="flex items-center gap-4 lp-body">
-                    <span className="h-3.5 w-3.5 rounded-full bg-accent/90" aria-hidden />
+                    <span className="h-3.5 w-3.5 rounded-sm bg-accent/90" aria-hidden />
                     <Link href="#" className="font-semibold text-foreground hover:text-accent">
                       Privacy and Policy
                     </Link>
                   </li>
                   <li className="flex items-center gap-4 lp-body text-foreground/75">
-                    <span className="h-3.5 w-3.5 rounded-full bg-accent/90" aria-hidden />
+                    <span className="h-3.5 w-3.5 rounded-sm bg-accent/90" aria-hidden />
                     <Link href="#" className="hover:text-accent">
                       Terms &amp; Conditions
                     </Link>
                   </li>
                   <li className="flex items-center gap-4 lp-body text-foreground/75">
-                    <span className="h-3.5 w-3.5 rounded-full bg-accent/90" aria-hidden />
+                    <span className="h-3.5 w-3.5 rounded-sm bg-accent/90" aria-hidden />
                     <Link href="#" className="hover:text-accent">
                       Operational Hour
                     </Link>

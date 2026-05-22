@@ -70,14 +70,15 @@ export function CatalogMarketplaceSection() {
 
   return (
     <section className="relative overflow-hidden lp-surface-light py-14 md:py-20">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_10%_0%,hsl(var(--accent)/0.12),transparent_42%),radial-gradient(circle_at_90%_30%,hsl(var(--primary)/0.08),transparent_40%)]" />
+      <div className="pointer-events-none absolute left-0 top-14 h-20 w-3 bg-accent/80" />
+      <div className="pointer-events-none absolute right-0 top-12 h-3 w-44 -rotate-12 bg-secondary/80" />
       <Container>
         <div className="relative z-10 grid gap-6 xl:grid-cols-[320px_1fr]">
           <aside className="space-y-6">
-            <Card className="lp-card-light rounded-[2rem] py-0 shadow-[0_24px_70px_-52px_hsl(var(--foreground)/0.6)]">
+            <Card className="lp-card-light py-0 shadow-[0_20px_44px_-28px_hsl(var(--foreground)/0.55)]">
               <CardHeader className="px-7 pt-7">
                 <CardTitle className="lp-subheading text-foreground">Top rated products</CardTitle>
-                <div className="mt-4 h-1.5 w-36 rounded-full bg-accent/85" />
+                <div className="mt-4 h-1.5 w-36 bg-accent/85" />
               </CardHeader>
               <CardContent className="px-7 pb-7">
                 <ul className="space-y-5">
@@ -100,7 +101,7 @@ export function CatalogMarketplaceSection() {
               </CardContent>
             </Card>
 
-            <Card className="lp-card-light rounded-[2rem] py-0 shadow-[0_24px_70px_-52px_hsl(var(--foreground)/0.6)]">
+            <Card className="lp-card-light py-0 shadow-[0_20px_44px_-28px_hsl(var(--foreground)/0.55)]">
               <CardHeader className="px-7 pt-7">
                 <CardTitle className="lp-subheading text-foreground">Filters</CardTitle>
               </CardHeader>
@@ -120,7 +121,7 @@ export function CatalogMarketplaceSection() {
                         >
                           <span
                             className={cn(
-                              "h-5 w-5 rounded-full transition-colors",
+                              "h-5 w-5 rounded-sm transition-colors",
                               isSelected ? "bg-accent shadow-md shadow-accent/40" : "bg-muted"
                             )}
                             aria-hidden
@@ -134,7 +135,7 @@ export function CatalogMarketplaceSection() {
                     <button
                       type="button"
                       onClick={() => setShowAllCategories((value) => !value)}
-                      className="mt-5 inline-flex h-10 items-center justify-center rounded-full bg-accent px-5 text-sm font-semibold text-accent-foreground shadow-lg shadow-accent/35"
+                      className="mt-5 inline-flex h-10 items-center justify-center rounded-md bg-accent px-5 text-sm font-semibold text-accent-foreground shadow-lg shadow-accent/35"
                     >
                       {showAllCategories ? "Show less" : "Show more..."}
                     </button>
@@ -150,7 +151,7 @@ export function CatalogMarketplaceSection() {
                   >
                     <span
                       className={cn(
-                        "h-5 w-5 rounded-full transition-colors",
+                        "h-5 w-5 rounded-sm transition-colors",
                         inStockOnly ? "bg-accent shadow-md shadow-accent/40" : "bg-muted"
                       )}
                       aria-hidden
@@ -163,7 +164,7 @@ export function CatalogMarketplaceSection() {
           </aside>
 
           <div className="space-y-8">
-            <Card className="lp-card-light rounded-[2rem] py-0 shadow-[0_24px_70px_-52px_hsl(var(--foreground)/0.6)]">
+            <Card className="lp-card-light py-0 shadow-[0_20px_44px_-28px_hsl(var(--foreground)/0.55)]">
               <CardHeader className="px-7 pt-7">
                 <CardTitle className="text-lg font-semibold text-foreground">Search</CardTitle>
               </CardHeader>
@@ -176,11 +177,11 @@ export function CatalogMarketplaceSection() {
                     value={query}
                     onChange={(event) => setQuery(event.target.value)}
                     placeholder="Search products..."
-                    className="h-12 flex-1 rounded-2xl bg-background px-5 text-base text-foreground shadow-[inset_0_0_0_1px_hsl(var(--foreground)/0.08)] outline-none focus:shadow-[inset_0_0_0_2px_hsl(var(--accent)/0.7)]"
+                    className="h-12 flex-1 rounded-lg bg-background px-5 text-base text-foreground shadow-[inset_0_0_0_1px_hsl(var(--foreground)/0.08)] outline-none focus:shadow-[inset_0_0_0_2px_hsl(var(--accent)/0.7)]"
                   />
                   <button
                     type="button"
-                    className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-lg shadow-primary/35"
+                    className="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-lg shadow-primary/35"
                     aria-label="Search products"
                   >
                     <Search className="h-5 w-5" />
@@ -197,7 +198,7 @@ export function CatalogMarketplaceSection() {
                 <select
                   value={sortBy}
                   onChange={(event) => setSortBy(event.target.value as SortOption)}
-                  className="h-11 min-w-[220px] rounded-2xl bg-background px-4 text-base text-foreground shadow-[inset_0_0_0_1px_hsl(var(--foreground)/0.08)] outline-none"
+                  className="h-11 min-w-[220px] rounded-lg bg-background px-4 text-base text-foreground shadow-[inset_0_0_0_1px_hsl(var(--foreground)/0.08)] outline-none"
                   aria-label="Sort products"
                 >
                   <option value="default">Default sorting</option>
@@ -210,7 +211,7 @@ export function CatalogMarketplaceSection() {
                 {filteredItems.map((item) => (
                   <Card
                     key={item.id}
-                    className="lp-card-light rounded-[2rem] py-0 shadow-[0_24px_70px_-52px_hsl(var(--foreground)/0.65)]"
+                    className="lp-card-light py-0 shadow-[0_20px_44px_-28px_hsl(var(--foreground)/0.6)]"
                   >
                     <CardHeader className="px-5 pt-5 pb-0">
                       <a
@@ -219,7 +220,7 @@ export function CatalogMarketplaceSection() {
                         rel="noopener noreferrer"
                         className="block"
                       >
-                        <Skeleton className="h-44 w-full rounded-2xl bg-muted/70" />
+                        <Skeleton className="h-44 w-full rounded-lg bg-muted/70" />
                       </a>
                     </CardHeader>
 
@@ -245,7 +246,7 @@ export function CatalogMarketplaceSection() {
                         href={getWhatsappHref(detailMessage(item.name))}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex h-12 items-center justify-center rounded-full bg-background px-6 text-sm font-semibold text-foreground shadow-md shadow-foreground/10"
+                        className="inline-flex h-12 items-center justify-center rounded-md bg-background px-6 text-sm font-semibold text-foreground shadow-md shadow-foreground/10"
                       >
                         Ask Details
                       </a>

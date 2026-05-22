@@ -26,12 +26,18 @@ const benefits = [
 ];
 
 function SquareIcon() {
-  return <div className="h-8 w-8 rounded-md bg-accent/85" aria-hidden />;
+  return (
+    <div className="relative h-9 w-9 rotate-45 rounded-sm bg-accent/95 shadow-md shadow-accent/45" aria-hidden>
+      <div className="absolute left-1/2 top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 bg-secondary/95" />
+    </div>
+  );
 }
 
 export function BenefitsSection() {
   return (
-    <section className="lp-surface-light py-16 md:py-20">
+    <section className="relative isolate overflow-hidden lp-surface-light py-16 md:py-20">
+      <div className="pointer-events-none absolute left-0 top-16 h-14 w-24 bg-accent/18" />
+      <div className="pointer-events-none absolute bottom-10 right-0 h-20 w-14 bg-secondary/20" />
       <Container>
         <SectionHeading
           eyebrow="Why Choose Us"

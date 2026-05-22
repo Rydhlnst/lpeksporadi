@@ -3,7 +3,10 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export function AboutSection() {
   return (
-    <section className="lp-surface-light py-16 md:py-24 lg:py-28">
+    <section className="relative isolate overflow-hidden lp-surface-light py-16 md:py-24 lg:py-28">
+      <div className="pointer-events-none absolute right-0 top-14 h-16 w-20 bg-secondary/20" />
+      <div className="pointer-events-none absolute bottom-0 left-0 h-20 w-16 bg-accent/22" />
+      <div className="pointer-events-none absolute right-[11%] top-28 h-3 w-40 -rotate-12 bg-accent/55" />
       <Container>
         <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-16">
           <div>
@@ -23,8 +26,8 @@ export function AboutSection() {
           </div>
 
           <div className="grid gap-6">
-            <Skeleton className="h-[230px] w-full rounded-3xl bg-muted md:h-[280px]" />
-            <Skeleton className="h-[230px] w-full rounded-3xl bg-muted md:h-[280px]" />
+            <Skeleton className="h-[230px] w-full rounded-xl bg-muted md:h-[280px]" />
+            <Skeleton className="h-[230px] w-full rounded-xl bg-muted md:h-[280px]" />
           </div>
         </div>
       </Container>

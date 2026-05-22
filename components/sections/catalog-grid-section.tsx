@@ -5,7 +5,9 @@ import { getWhatsappHref } from "@/constants/site";
 
 export function CatalogGridSection() {
   return (
-    <section className="lp-surface-light py-14 md:py-20">
+    <section className="relative isolate overflow-hidden lp-surface-light py-14 md:py-20">
+      <div className="pointer-events-none absolute left-0 top-10 h-14 w-14 bg-secondary/16" />
+      <div className="pointer-events-none absolute right-0 bottom-12 h-3 w-36 -rotate-6 bg-accent/60" />
       <Container>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {catalogItems.map((item) => (
